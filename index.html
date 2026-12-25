@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Code Page</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#222;line-height:1.5}
+h1{font-size:1.6rem}
+.label{font-weight:600;margin-top:20px;margin-bottom:4px}
+.box{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f4f4f4;border:1px solid #ccc;border-radius:6px;padding:10px 12px;word-break:break-all;user-select:all;-webkit-user-select:all}
+.note{margin-top:32px;font-size:.9rem;color:#555}
+</style>
+</head>
+<body>
+<h1>Your Code Page</h1>
+<div id="out"></div>
+<p class="note">This page stores nothing and sends nothing anywhere. Copy the code above back to Claude. It works once and expires in a few minutes.</p>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var out = document.getElementById("out");
+  function clip(v) { return v.length > 2000 ? v.slice(0, 2000) : v; }
+  function line(text) {
+    var p = document.createElement("p");
+    p.textContent = text;
+    out.appendChild(p);
+  }
+  function label(text) {
+    var d = document.createElement("div");
+    d.className = "label";
+    d.textContent = text;
+    out.appendChild(d);
+  }
+  function box(text) {
+    var d = document.createElement("div");
+    d.className = "box";
+    d.textContent = text;
+    out.appendChild(d);
+  }
+  var code = params.get("code");
+  var state = params.get("state");
+  var error = params.get("error");
+  var errorDesc = params.get("error_description");
+
+  if (code !== null) {
+    line("Code received.");
+    label("Your code");
+    box(clip(code));
+    label("State");
+    box(state !== null ? clip(state) : "(none)");
+  }
+  if (error !== null) {
+    label("Error");
+    box(clip(error));
+    if (errorDesc !== null) {
+      label("Details");
+      box(clip(errorDesc));
+    }
+  }
+  if (code === null && error === null) {
+    line("No code received. This is normal if you opened this page directly.");
+  }
+})();
+</script>
+</body>
+</html>
